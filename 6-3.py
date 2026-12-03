@@ -62,16 +62,18 @@ t.right(90)
 t.penup()
 t.forward(60)
 t.pendown()
-MTKN = ["BMOB", "GLODa" , "GLODb", "GLODc", "GLODd"]
+MTKN = ["O~", "AVAVA" , "AVAVA", "AVAVA", "AVAVA"]
 
 random.shuffle(MTKN)
-t.write(MTKN)
 
-ANSWER = input("Which one is leboomboom")
-if MTKN[int(ANSWER)] != "BMOB":
-  t.goto(-200,175)
-  t.goto(int(ANSWER)*60-175, t.ycor())
-elif MTKN[int(ANSWER)] == "BMOB":
-  t.right(90)
-  t.forward(80)
-  t.write("suiiiiiiiiiiii")
+while True:
+  ANSWER = input("Which one is O~ ")
+  if MTKN[int(ANSWER)] != "O~":
+    t.penup()
+    t.goto(-200,175)
+    t.goto(int(ANSWER)*60-175, t.ycor())
+    t.pendown()
+    t.write(MTKN[int(ANSWER)])
+  elif MTKN[int(ANSWER)] == "O~":
+    t.write("O~")
+    break
