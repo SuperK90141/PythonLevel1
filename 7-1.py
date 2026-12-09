@@ -1,28 +1,46 @@
 import turtle
+import random
 t = turtle.Turtle()
-t.speed()
+t.speed(10)
 
-def backinmyday():
-    t.goto(t.xcor() + 100, t.ycor())
-    t.goto(t.xcor(), t.ycor() + 100) 
-    t.goto(t.xcor() - 100, t.ycor())
-    t.goto(t.xcor(), t.ycor() - 100)
+t.goto(0,0)
 
-def whipersnaper():
-    t.goto(t.xcor() + 100, t.ycor())
-    t.goto(t.xcor(), t.ycor() + 100) 
-    t.goto(t.xcor() - 100, t.ycor())
-    t.goto(t.xcor(), t.ycor() - 100)
-    t.goto(t.xcor(), t.ycor() + 100)
+def backinmyday(ohmyback, lollygagging):
+    t.goto(t.xcor() + ohmyback, t.ycor())
+    t.goto(t.xcor(), t.ycor() + ohmyback) 
+    t.goto(t.xcor() - ohmyback, t.ycor())
+    t.goto(t.xcor(), t.ycor() - ohmyback)
+
+def whipersnaper(ohmyback, lollygagging):
+  if lollygagging:
+    t.begin_fill()
     t.right(-60)
-    t.forward(100)
+    t.forward(ohmyback)
     t.right(120)
-    t.forward(100)
+    t.forward(ohmyback)
+    t.right(120)
+    t.forward(ohmyback)
+    t.right(180)
+    t.forward(ohmyback)
+		t.end_fill()
+  else:
     t.right(-60)
+    t.forward(ohmyback)
+    t.right(120)
+    t.forward(ohmyback)
+    t.right(120)
+    t.forward(ohmyback)
+    t.right(180)
+    t.forward(ohmyback)
 
-def getoffmylawn():
-    t.circle(100)
-
-backinmyday()
-whipersnaper()
-getoffmylawn()
+def getoffmylawn(ohmyback, lollygagging):
+  if lollygagging:
+    t.begin_fill()
+    t.circle(ohmyback)
+    t.end_fill()
+  else:
+    t.circle(ohmyback)
+    
+whipersnaper(random.randint(100,200), True)
+getoffmylawn(random.randint(50,100), True)
+backinmyday(random.randint(100,200), True)
